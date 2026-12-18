@@ -419,9 +419,11 @@
 
   function bindEnrolForm(course) {
     var form = $('#enrol-form');
-    if (!form) return;
+    if (!form || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      setStatus($('#enrol-status'), '', '');
       var data = {
         courseSlug: course.slug,
         name: form.name.value.trim(),
@@ -472,9 +474,11 @@
 
   function bindGiftForm() {
     var form = $('#gift-form');
-    if (!form) return;
+    if (!form || form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      setStatus($('#gift-status'), '', '');
       var data = {
         courseSlug: form.courseSlug.value,
         recipientName: form.recipientName.value.trim(),
