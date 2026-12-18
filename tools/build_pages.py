@@ -136,7 +136,7 @@ SCRIPTS = """
 <script src="assets/js/data.js"></script>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/lens3d.js" defer></script>
+<script src="assets/js/ring3d.js" defer></script>
 </body>
 </html>
 """
@@ -206,12 +206,13 @@ HOME = """
         <span class="kicker" data-i18n="lensKicker"></span>
         <h2 data-i18n="lensTitle"></h2>
         <p class="lead" data-i18n="lensLead"></p>
+        <p class="lens-stage__credits"><span data-i18n="lensCredits"></span> George Milton · Diana · Egor Komarov · Greta Hoffman · TBD Tuyên · Vincent Rivaud · Alexander Zvir · Kawê Rodrigues</p>
       </div>
       <div class="lens-stage__view">
-        <img class="lens-stage__poster" data-lens-poster src="assets/img/photos/lens-poster-1200.jpg"
-             srcset="assets/img/photos/lens-poster-480.jpg 480w, assets/img/photos/lens-poster-800.jpg 800w, assets/img/photos/lens-poster-1200.jpg 1200w"
+        <img class="lens-stage__poster" data-lens-poster src="assets/img/photos/ring-poster-1200.jpg"
+             srcset="assets/img/photos/ring-poster-480.jpg 480w, assets/img/photos/ring-poster-800.jpg 800w, assets/img/photos/ring-poster-1200.jpg 1200w"
              sizes="(max-width: 900px) 92vw, 640px" width="1200" height="750" loading="lazy" decoding="async"
-             alt="عدسة كاميرا مفتوحة، تصوير ثلاثي الأبعاد" data-alt-en="An open camera lens, rendered in 3D">
+             alt="صور من دورات مصورة معلّقة في دائرة" data-alt-en="Photographs from Masoura courses hanging in a ring">
         <canvas class="lens-stage__canvas" data-lens-canvas aria-hidden="true"></canvas>
       </div>
     </div>

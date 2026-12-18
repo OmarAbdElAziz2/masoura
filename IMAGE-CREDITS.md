@@ -16,3 +16,7 @@ AVIF, WebP and JPEG at 480/800/1200 px; nothing is hotlinked.
 | about-*.avif/.webp/.jpg | https://www.pexels.com/photo/portrait-of-woman-holding-a-camera-16459046/ | Kawê Rodrigues | Pexels Licence | About page portrait |
 
 Machine-readable copy: `assets/img/photos/credits.json`.
+
+## Ring atlas
+
+`ring-atlas.jpg` is a 2048x682 atlas of eight of the frames above (six course photographs plus the hero and the about portrait), used by the 3D ring section. Same sources, same licence.

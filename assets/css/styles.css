@@ -1220,6 +1220,18 @@ html[dir='rtl'] .breadcrumb svg { transform: scaleX(-1); }
 .lens-stage .kicker { color: #f0a179; }
 .lens-stage .kicker::before { background: #f0a179; }
 
+.lens-stage__credits {
+  margin-top: 16px;
+  font-size: 0.76rem;
+  line-height: 1.9;
+  color: #b1927e;
+  max-width: 44ch;
+}
+
+.lens-stage__credits span { color: #d8b8a2; }
+
+.prose a { padding-block: 12px; margin-block: -12px; }
+
 .lens-stage__note {
   display: inline-block;
   margin-top: 18px;
