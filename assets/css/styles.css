@@ -922,7 +922,7 @@ html[dir='rtl'] .footer h4 { letter-spacing: 0; text-transform: none; font-size:
   flex-wrap: wrap;
 }
 
-.breadcrumb a { padding-block: 12px; display: inline-flex; align-items: center; }
+.breadcrumb a { padding-block: 12px; padding-inline: 2px; min-width: 44px; display: inline-flex; align-items: center; }
 .breadcrumb a:hover { color: var(--terra); }
 .breadcrumb svg { width: 14px; height: 14px; opacity: 0.5; }
 html[dir='rtl'] .breadcrumb svg { transform: scaleX(-1); }
@@ -1205,14 +1205,11 @@ html[dir='rtl'] .breadcrumb svg { transform: scaleX(-1); }
 }
 
 .lens-stage__inner {
-  max-width: var(--container);
+  max-width: 720px;
   margin-inline: auto;
   padding-left: max(var(--pad), env(safe-area-inset-left));
   padding-right: max(var(--pad), env(safe-area-inset-right));
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
+  margin-bottom: clamp(28px, 4vw, 52px);
 }
 
 .lens-stage h2 { color: #fff6ee; }
@@ -1244,11 +1241,10 @@ html[dir='rtl'] .breadcrumb svg { transform: scaleX(-1); }
 
 .lens-stage__view {
   position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 24px;
+  width: 100%;
+  aspect-ratio: 2.6 / 1;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #3a2016 0%, #150c08 70%);
-  box-shadow: 0 50px 80px -50px rgba(0, 0, 0, 0.9);
+  background: radial-gradient(120% 160% at 50% 45%, #2a1811 0%, #150c08 72%);
 }
 
 .lens-stage__poster,
@@ -1267,6 +1263,5 @@ html[dir='rtl'] .breadcrumb svg { transform: scaleX(-1); }
 .lens-stage__canvas.is-ready { opacity: 1; }
 
 @media (max-width: 900px) {
-  .lens-stage__inner { grid-template-columns: 1fr; gap: 24px; }
-  .lens-stage__view { aspect-ratio: 4 / 3; }
+  .lens-stage__view { aspect-ratio: 3 / 2; }
 }

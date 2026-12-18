@@ -18,11 +18,11 @@
   var poster = stage.querySelector('[data-lens-poster]');
   if (!canvas) return;
 
-  var COUNT = 6;          // sixteen prints, eight photographs, each twice around the ring
+  var COUNT = 6;          // six prints, one photograph each
   var RADIUS = 3.0;
-  var WIDTH = 2.6;
-  var HEIGHT = 1.73;
-  var ARC = (156 * Math.PI) / 180;   // six prints over 156 degrees: a wall, not a ring
+  var WIDTH = 2.4;
+  var HEIGHT = 1.6;
+  var ARC = (185 * Math.PI) / 180;   // six prints over 185 degrees: a wall that bends away, not a ring
 
   var started = false;
   var visible = false;
@@ -45,8 +45,8 @@
     scene = new THREE.Scene();
     // inside the ring, a little above print centre, looking out and slightly down
     camera = new THREE.PerspectiveCamera(66, 1, 0.1, 40);
-    camera.position.set(0, 0, 1.5);
-    camera.lookAt(0, 0, -3.0);
+    camera.position.set(0, 0.18, 1.15);
+    camera.lookAt(0, -0.02, -3.0);
 
     renderer = new THREE.WebGLRenderer({
       canvas: canvas,
@@ -155,7 +155,7 @@
     renderer.setPixelRatio(dprDropped ? 1 : dpr());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 56 : 46;
+    camera.fov = w / h < 1 ? 56 : 44;
     camera.updateProjectionMatrix();
   }
 
