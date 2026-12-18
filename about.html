@@ -78,7 +78,11 @@
         <div class="prose" id="about-body"></div>
         <div>
           <div class="course-hero__art" style="aspect-ratio:4/5">
-            <img src="assets/img/art-4.svg" alt="" width="800" height="560">
+            <picture>
+              <source type="image/avif" srcset="assets/img/photos/about-480.avif 480w, assets/img/photos/about-800.avif 800w, assets/img/photos/about-1200.avif 1200w" sizes="(max-width: 1000px) 92vw, 420px">
+              <source type="image/webp" srcset="assets/img/photos/about-480.webp 480w, assets/img/photos/about-800.webp 800w, assets/img/photos/about-1200.webp 1200w" sizes="(max-width: 1000px) 92vw, 420px">
+              <img src="assets/img/photos/about-800.jpg" srcset="assets/img/photos/about-480.jpg 480w, assets/img/photos/about-800.jpg 800w, assets/img/photos/about-1200.jpg 1200w" sizes="(max-width: 1000px) 92vw, 420px" width="1000" height="1250" loading="lazy" decoding="async" alt="بورتريه لامرأة تحمل كاميرا" data-alt-en="A portrait of a woman holding a camera">
+            </picture>
           </div>
         </div>
       </div>
@@ -106,6 +110,10 @@
       <p data-i18n="termsBody"></p>
       <h2 id="privacy" style="margin-top:32px" data-i18n="privacy"></h2>
       <p data-i18n="privacyBody"></p>
+      <h2 id="credits" style="margin-top:32px">الصور / Photography</h2>
+      <p style="font-size:0.9rem;color:var(--ink-soft)">كل الصور من Pexels، مرخّصة للاستخدام التجاري المجاني. التصوير:
+        George Milton، Diana، Egor Komarov، Greta Hoffman، TBD Tuyên، Vincent Rivaud، Alexander Zvir، Kawê Rodrigues.
+        القائمة الكاملة بالمصادر في <a href="https://github.com/OmarAbdElAziz2/masoura/blob/gh-pages/IMAGE-CREDITS.md" style="color:var(--terra);text-decoration:underline">ملف الحقوق</a>.</p>
       <p style="margin-top:26px"><a class="btn" href="courses.html" data-i18n="heroCta"></a></p>
     </div>
   </section>

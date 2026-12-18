@@ -358,7 +358,8 @@
         instructor: 'nour',
         price: 1200,
         oldPrice: 1500,
-        art: 'art-1',
+        photo: 'basics',
+        alt: { ar: 'مصوّرة تحمل كاميرا بين يديها في ضوء النهار', en: 'A woman holding a camera in daylight' },
         tag: { ar: 'الأكثر اشتراكًا', en: 'Most popular' },
         featured: true,
         outcomes: {
@@ -407,7 +408,8 @@
         instructor: 'salma',
         price: 1800,
         oldPrice: 2200,
-        art: 'art-2',
+        photo: 'products',
+        alt: { ar: 'زجاجات مستحضرات تجميل داكنة على خلفية فاتحة', en: 'Dark glass cosmetic bottles on a pale backdrop' },
         tag: { ar: 'لأصحاب المتاجر', en: 'For shop owners' },
         featured: true,
         outcomes: {
@@ -453,7 +455,8 @@
         instructor: 'meriam',
         price: 750,
         oldPrice: 0,
-        art: 'art-3',
+        photo: 'phone',
+        alt: { ar: 'امرأة تصوّر بهاتفها في الشارع', en: 'A woman photographing with her phone on the street' },
         tag: { ar: 'ابدئي من هنا', en: 'Start here' },
         featured: true,
         outcomes: {
@@ -498,7 +501,8 @@
         instructor: 'nour',
         price: 2100,
         oldPrice: 0,
-        art: 'art-4',
+        photo: 'portrait',
+        alt: { ar: 'بورتريه لامرأة بضوء النافذة الناعم', en: 'A portrait of a woman in soft window light' },
         tag: { ar: 'الأكثر طلبًا', en: 'Most requested' },
         featured: false,
         outcomes: {
@@ -543,7 +547,8 @@
         instructor: 'salma',
         price: 1600,
         oldPrice: 1900,
-        art: 'art-5',
+        photo: 'food',
+        alt: { ar: 'مائدة فطور مصوّرة من أعلى بأطباق وأكواب', en: 'A brunch table photographed from above' },
         tag: { ar: 'للمطاعم والحلويات', en: 'For cafés and bakers' },
         featured: false,
         outcomes: {
@@ -588,7 +593,8 @@
         instructor: 'heba',
         price: 2400,
         oldPrice: 0,
-        art: 'art-6',
+        photo: 'studio',
+        alt: { ar: 'ركن استوديو بإضاءة صوفت بوكس', en: 'A studio corner with softbox lighting' },
         tag: { ar: 'متقدم', en: 'Advanced' },
         featured: false,
         outcomes: {

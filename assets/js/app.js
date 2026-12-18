@@ -113,6 +113,15 @@
     $$('[data-brand]').forEach(function (node) {
       node.textContent = D.brand[lang] || D.brand.ar;
     });
+    $$('img[data-alt-en]').forEach(function (node) {
+      var ar = node.getAttribute('data-alt-ar') || node.getAttribute('alt');
+      if (lang === 'en') {
+        if (!node.getAttribute('data-alt-ar')) node.setAttribute('data-alt-ar', ar);
+        node.setAttribute('alt', node.getAttribute('data-alt-en'));
+      } else {
+        node.setAttribute('alt', node.getAttribute('data-alt-ar') || ar);
+      }
+    });
     var page = doc.body.getAttribute('data-page') || 'home';
     var titleKey = doc.body.getAttribute('data-title');
     var name = D.brand[lang] || D.brand.ar;
@@ -157,13 +166,24 @@
       (course.oldPrice ? '<span class="price__old">' + price(course.oldPrice) + '</span>' : '') + '</div>';
   }
 
+  function picture(name, alt, sizes, eager) {
+    var base = 'assets/img/photos/' + name;
+    return '<picture>' +
+      '<source type="image/avif" srcset="' + base + '-480.avif 480w, ' + base + '-800.avif 800w, ' + base + '-1200.avif 1200w" sizes="' + sizes + '">' +
+      '<source type="image/webp" srcset="' + base + '-480.webp 480w, ' + base + '-800.webp 800w, ' + base + '-1200.webp 1200w" sizes="' + sizes + '">' +
+      '<img src="' + base + '-800.jpg" srcset="' + base + '-480.jpg 480w, ' + base + '-800.jpg 800w, ' + base + '-1200.jpg 1200w" ' +
+        'sizes="' + sizes + '" alt="' + esc(alt) + '" data-alt-en="' + esc(alt) + '" width="1200" height="800" ' +
+        (eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"') + '>' +
+    '</picture>';
+  }
+
   function courseCard(course, index) {
     var teacher = D.instructors[course.instructor];
     return '' +
       '<article class="card reveal" style="--d:' + (index * 90) + 'ms" data-tilt>' +
         '<div class="card__art">' +
           (course.tag ? '<span class="card__tag">' + esc(pick(course.tag)) + '</span>' : '') +
-          '<img src="assets/img/' + course.art + '.svg" alt="" loading="lazy" width="800" height="560">' +
+          picture(course.photo, pick(course.alt), '(max-width: 640px) 92vw, (max-width: 1000px) 45vw, 360px', false) +
         '</div>' +
         '<div class="card__body">' +
           '<div class="card__meta">' +
@@ -319,7 +339,7 @@
             '<span><span class="quote-card__name">' + esc(pick(teacher.name)) + '</span>' +
             '<span class="quote-card__meta">' + esc(pick(teacher.role)) + '</span></span>' +
           '</div>' +
-          '<div class="course-hero__art"><img src="assets/img/' + course.art + '.svg" alt="" width="800" height="560"></div>' +
+          '<div class="course-hero__art">' + picture(course.photo, pick(course.alt), '(max-width: 1000px) 92vw, 640px', true) + '</div>' +
           '<h2 style="margin-top:40px">' + t('outcomes') + '</h2>' +
           '<ul class="outcomes">' + course.outcomes[lang].map(function (line) {
             return '<li>' + ICON.check + '<span>' + esc(line) + '</span></li>';
@@ -714,15 +734,26 @@
     var art = $('.hero__art');
     if (!art) return;
     if (root.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var lens = $('.lens', art);
+    var memory = navigator.deviceMemory || 4;
+    if (memory < 2) return;
+    var prints = $$('.hero__print', art);
+    if (!prints.length) return;
+    var visible = false;
+    if ('IntersectionObserver' in root) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(art);
+    } else {
+      visible = true;
+    }
     var ticking = false;
     function update() {
       ticking = false;
+      if (!visible) return;
       var rect = art.getBoundingClientRect();
       var offset = (root.innerHeight / 2 - (rect.top + rect.height / 2)) / rect.height;
-      if (lens) lens.style.transform = 'rotateX(' + (offset * 8).toFixed(2) + 'deg) rotateY(' + (offset * -10).toFixed(2) + 'deg)';
-      $$('.print', art).forEach(function (print, index) {
-        print.style.translate = '0 ' + (offset * (8 + index * 6)).toFixed(1) + 'px';
+      prints.forEach(function (print, index) {
+        print.style.translate = '0 ' + (offset * (10 + index * 8)).toFixed(1) + 'px';
       });
     }
     root.addEventListener('scroll', function () {
