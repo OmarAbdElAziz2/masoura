@@ -18,10 +18,11 @@
   var poster = stage.querySelector('[data-lens-poster]');
   if (!canvas) return;
 
-  var COUNT = 12;          // sixteen prints, eight photographs, each twice around the ring
-  var RADIUS = 2.85;
-  var WIDTH = 1.46;
-  var HEIGHT = 0.97;
+  var COUNT = 6;          // sixteen prints, eight photographs, each twice around the ring
+  var RADIUS = 3.0;
+  var WIDTH = 2.6;
+  var HEIGHT = 1.73;
+  var ARC = (156 * Math.PI) / 180;   // six prints over 156 degrees: a wall, not a ring
 
   var started = false;
   var visible = false;
@@ -42,9 +43,10 @@
 
   function build() {
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(46, 1, 0.1, 40);
-    camera.position.set(0, 2.45, 5.65);
-    camera.lookAt(0, 0, 0);
+    // inside the ring, a little above print centre, looking out and slightly down
+    camera = new THREE.PerspectiveCamera(66, 1, 0.1, 40);
+    camera.position.set(0, 0, 1.5);
+    camera.lookAt(0, 0, -3.0);
 
     renderer = new THREE.WebGLRenderer({
       canvas: canvas,
@@ -69,12 +71,12 @@
     var shades = [];
 
     for (var i = 0; i < COUNT; i += 1) {
-      var angle = (i / COUNT) * Math.PI * 2;
+      var angle = Math.PI - ARC / 2 + (i / (COUNT - 1)) * ARC;
       var cx = Math.sin(angle) * RADIUS;
       var cz = Math.cos(angle) * RADIUS;
       var rightX = Math.cos(angle);
       var rightZ = -Math.sin(angle);
-      var tile = i % 8;
+      var tile = i;
       var col = tile % 4;
       var row = Math.floor(tile / 4);
 
@@ -140,7 +142,7 @@
     resize();
     if (root.location.search.indexOf('debug') > -1) {
       root.__ring = { get: function () {
-        return { cam: camera.position.toArray(), fov: camera.fov, aspect: camera.aspect, rot: ring.rotation.y, count: COUNT, radius: RADIUS };
+        return { cam: camera.position.toArray(), fov: camera.fov, aspect: camera.aspect, rot: ring.rotation.y, tiltX: ring.rotation.x, posY: ring.position.y, hovered: hovered, progress: progress(), count: COUNT, radius: RADIUS };
       } };
     }
   }
@@ -153,7 +155,7 @@
     renderer.setPixelRatio(dprDropped ? 1 : dpr());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 52 : 46;
+    camera.fov = w / h < 1 ? 56 : 46;
     camera.updateProjectionMatrix();
   }
 
@@ -183,10 +185,11 @@
     pointer.x += (target.x - pointer.x) * 0.06;
     pointer.y += (target.y - pointer.y) * 0.06;
 
-    ring.rotation.y = progress() * 1.55 + t * 0.012;
+    // the wall sways rather than spins: turning a full circle would put prints behind you
+    ring.rotation.y = (progress() - 0.5) * 0.42 + Math.sin(t * 0.16) * 0.035;
     ring.rotation.z = 0.0;
-    ring.rotation.x = pointer.y * 0.05;
-    ring.position.y = pointer.y * -0.06;
+    ring.rotation.x = pointer.y * 0.04;
+    ring.position.y = pointer.y * -0.05;
 
     if (raycaster && pointerNDC.x > -1.5) {
       raycaster.setFromCamera(pointerNDC, camera);

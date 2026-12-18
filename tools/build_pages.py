@@ -212,7 +212,7 @@ HOME = """
         <img class="lens-stage__poster" data-lens-poster src="assets/img/photos/ring-poster-1200.jpg"
              srcset="assets/img/photos/ring-poster-480.jpg 480w, assets/img/photos/ring-poster-800.jpg 800w, assets/img/photos/ring-poster-1200.jpg 1200w"
              sizes="(max-width: 900px) 92vw, 640px" width="1200" height="750" loading="lazy" decoding="async"
-             alt="صور من دورات مصورة معلّقة في دائرة" data-alt-en="Photographs from Masoura courses hanging in a ring">
+             alt="صفّ من صور دورات مصورة ينحني بعيدًا" data-alt-en="A row of photographs from Masoura courses, curving away">
         <canvas class="lens-stage__canvas" data-lens-canvas aria-hidden="true"></canvas>
       </div>
     </div>
