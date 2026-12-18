@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220" width="440" height="440" aria-hidden="true">
+  <defs>
+    <radialGradient id="blade" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#3a1408" stop-opacity="0.95"/>
+      <stop offset="0.65" stop-color="#5e2410" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#2a0e05" stop-opacity="0.95"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="0.34" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#fff4ea"/>
+      <stop offset="0.18" stop-color="#e9b79c"/>
+      <stop offset="0.55" stop-color="#8e3a1c"/>
+      <stop offset="1" stop-color="#3b1206"/>
+    </radialGradient>
+    <radialGradient id="ring" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#d9714a"/>
+      <stop offset="1" stop-color="#a03d1c"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <circle r="104" fill="url(#ring)"/>
+  <circle r="104" fill="none" stroke="#f7e2d2" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle r="92" fill="none" stroke="#5b2210" stroke-opacity="0.45" stroke-width="2"/>
+  <circle r="78" fill="#3d1608" fill-opacity="0.55"/>
+  <g><path d="M34.00 0.00 L17.00 29.44 L34.89 95.85 L97.01 31.52 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/><path d="M17.00 29.44 L-17.00 29.44 L-65.56 78.14 L21.21 99.77 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/><path d="M-17.00 29.44 L-34.00 0.00 L-100.45 -17.71 L-75.80 68.25 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/><path d="M-34.00 0.00 L-17.00 -29.44 L-34.89 -95.85 L-97.01 -31.52 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/><path d="M-17.00 -29.44 L17.00 -29.44 L65.56 -78.14 L-21.21 -99.77 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/><path d="M17.00 -29.44 L34.00 -0.00 L100.45 17.71 L75.80 -68.25 Z" fill="url(#blade)" stroke="#ffe8d8" stroke-opacity="0.22" stroke-width="1.2"/></g>
+  <circle r="34" fill="url(#glass)"/>
+  <circle r="34" fill="none" stroke="#f8dcc8" stroke-opacity="0.45" stroke-width="1.4"/>
+  <ellipse cx="-11" cy="-13" rx="9" ry="6" fill="#fff" opacity="0.5" filter="url(#soft)"/>
+  <ellipse cx="12" cy="14" rx="5" ry="4" fill="#ffd9bd" opacity="0.35" filter="url(#soft)"/>
+</svg>

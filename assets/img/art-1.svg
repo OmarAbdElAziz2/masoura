@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e3cb"/><stop offset="1" stop-color="#dfae83"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.28" cy="0.22" r="0.75">
+      <stop offset="0" stop-color="#fff3e0" stop-opacity="0.85"/><stop offset="1" stop-color="#fff3e0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.48" r="0.78">
+      <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.42"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="haze" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <rect width="800" height="560" fill="url(#glow)"/>
+  <g filter="url(#haze)" opacity="0.75">
+    <ellipse cx="200" cy="140" rx="210" ry="150" fill="#fff3e0" opacity="0.5"/>
+    <ellipse cx="640" cy="440" rx="190" ry="150" fill="#f7e3cb" opacity="0.45"/>
+  </g>
+  <g><rect x="120" y="90" width="230" height="330" rx="10" fill="#fff8ee" opacity=".55"/><rect x="120" y="90" width="230" height="330" rx="10" fill="none" stroke="#fffdf7" stroke-opacity=".5" stroke-width="3"/><path d="M350 90 L470 200 L470 420 L350 420 Z" fill="#c98a5c" opacity=".28"/></g>
+  <g><circle cx="468" cy="510" r="10" fill="#fff6e6" opacity="0.22" filter="url(#soft)"/><circle cx="457" cy="288" r="30" fill="#fff6e6" opacity="0.23" filter="url(#soft)"/><circle cx="301" cy="302" r="14" fill="#fff6e6" opacity="0.23" filter="url(#soft)"/><circle cx="692" cy="381" r="18" fill="#fff6e6" opacity="0.38" filter="url(#soft)"/><circle cx="483" cy="220" r="18" fill="#fff6e6" opacity="0.15" filter="url(#soft)"/><circle cx="686" cy="443" r="24" fill="#fff6e6" opacity="0.23" filter="url(#soft)"/><circle cx="401" cy="121" r="14" fill="#fff6e6" opacity="0.33" filter="url(#soft)"/><circle cx="395" cy="445" r="10" fill="#fff6e6" opacity="0.32" filter="url(#soft)"/><circle cx="141" cy="128" r="18" fill="#fff6e6" opacity="0.37" filter="url(#soft)"/><circle cx="175" cy="377" r="14" fill="#fff6e6" opacity="0.38" filter="url(#soft)"/><circle cx="193" cy="103" r="30" fill="#fff6e6" opacity="0.3" filter="url(#soft)"/></g>
+  <rect width="800" height="560" fill="url(#vig)"/>
+  <rect width="800" height="560" filter="url(#grain)" opacity="0.055"/>
+</svg>
