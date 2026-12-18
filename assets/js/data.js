@@ -329,39 +329,31 @@
 
     instructors: {
       nour: {
-        name: { ar: 'نور عبد الرحمن', en: 'Nour Abdelrahman' },
-        role: { ar: 'مصورة بورتريه ومدرّبة', en: 'Portrait photographer and teacher' },
-        initials: 'ن ع',
+        role: { ar: 'تصوير البورتريه', en: 'Portrait photography' },
         bio: {
-          ar: 'مصورة بورتريه في القاهرة، تعلّم الإضاءة والتوجيه بالتمرين والمراجعة.',
-          en: 'A portrait photographer in Cairo who teaches lighting and direction by practice and review.'
+          ar: 'الإضاءة والتوجيه بالتمرين: جلسة قصيرة، ثم مراجعة صورتك سطرًا بسطر.',
+          en: 'Lighting and direction by practice: a short session, then a line-by-line review of your photograph.'
         }
       },
       salma: {
-        name: { ar: 'سلمى فتحي', en: 'Salma Fathy' },
-        role: { ar: 'مصورة منتجات وأطعمة', en: 'Product and food photographer' },
-        initials: 'س ف',
+        role: { ar: 'تصوير المنتجات والأطعمة', en: 'Product and food photography' },
         bio: {
-          ar: 'تعمل مع متاجر ومطاعم في مصر والخليج. تؤمن أن الصورة الجيدة تبيع دون أن تصرخ.',
-          en: 'Works with shops and restaurants across Egypt and the Gulf. She believes a good photograph sells without shouting.'
+          ar: 'المنتج والطعام يبدآن من الخلفية والضوء الناعم، قبل أي تعديل.',
+          en: 'Product and food start with the backdrop and the soft light, before any editing.'
         }
       },
       meriam: {
-        name: { ar: 'مريم الشاذلي', en: 'Meriam El-Shazly' },
-        role: { ar: 'مصورة محتوى بالهاتف', en: 'Mobile content photographer' },
-        initials: 'م ش',
+        role: { ar: 'التصوير بالهاتف', en: 'Phone photography' },
         bio: {
-          ar: 'تبني المحتوى البصري لعلامات صغيرة، وتبدأ دائمًا من الهاتف قبل أي كاميرا.',
-          en: 'Builds visual content for small brands, and always starts from the phone before any camera.'
+          ar: 'الهاتف أولًا: الإعدادات، ثم الضوء، ثم التكوين، بلا معدات.',
+          en: 'Phone first: settings, then light, then composition, with no equipment.'
         }
       },
       heba: {
-        name: { ar: 'هبة منصور', en: 'Heba Mansour' },
-        role: { ar: 'مصورة استوديو', en: 'Studio photographer' },
-        initials: 'ه م',
+        role: { ar: 'إضاءة الاستوديو', en: 'Studio lighting' },
         bio: {
-          ar: 'تعمل في استوديو بالقاهرة، بين إضاءة المنتجات والبورتريه التجاري.',
-          en: 'Works in a Cairo studio, between product lighting and commercial portraiture.'
+          ar: 'الاستوديو يبدأ من مصدر ضوء واحد، ثم يُبنى عليه.',
+          en: 'A studio starts with one light, then builds from it.'
         }
       }
     },

@@ -192,7 +192,7 @@
             '<span>' + duration(courseMinutes(course)) + '</span>' +
           '</div>' +
           '<h3 class="card__title"><a href="course.html?c=' + course.slug + '">' + esc(pick(course.title)) + '</a></h3>' +
-          '<div class="card__teacher">' + t('instructor') + ' ' + esc(pick(teacher.name)) + '</div>' +
+          '<div class="card__teacher">' + t('instructor') + ' · ' + esc(pick(teacher.role)) + '</div>' +
           '<div class="card__foot">' + priceBlock(course) +
             '<span class="card__cta">' + t('viewCourse') + ICON.arrow + '</span>' +
           '</div>' +
@@ -366,9 +366,8 @@
           '</div>' +
           '<p class="lead">' + esc(pick(course.summary)) + '</p>' +
           '<div class="teacher-row">' +
-            '<span class="avatar" aria-hidden="true">' + esc(teacher.initials) + '</span>' +
-            '<span><span class="quote-card__name">' + esc(pick(teacher.name)) + '</span>' +
-            '<span class="quote-card__meta">' + esc(pick(teacher.role)) + '</span></span>' +
+            '<span><span class="quote-card__name">' + t('instructor') + ' · ' + esc(pick(teacher.role)) + '</span>' +
+            '<span style="display:block;font-size:0.95rem;color:var(--ink-2);line-height:1.75;margin-top:4px">' + esc(pick(teacher.bio)) + '</span></span>' +
           '</div>' +
           '<div class="course-hero__art">' + picture(course.photo, pick(course.alt), '(max-width: 1000px) 92vw, 640px', true) + '</div>' +
           '<h2 style="margin-top:40px">' + t('outcomes') + '</h2>' +
