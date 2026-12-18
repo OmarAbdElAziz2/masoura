@@ -206,7 +206,6 @@ HOME = """
         <span class="kicker" data-i18n="lensKicker"></span>
         <h2 data-i18n="lensTitle"></h2>
         <p class="lead" data-i18n="lensLead"></p>
-        <span class="lens-stage__note" data-i18n="lensNote"></span>
       </div>
       <div class="lens-stage__view">
         <img class="lens-stage__poster" data-lens-poster src="assets/img/photos/lens-poster-1200.jpg"
@@ -330,7 +329,7 @@ COURSES = """
     <div class="container">
       <div class="chips" id="course-filters" data-active="all"></div>
       <div class="cards" id="courses-grid"></div>
-      <noscript><p>تحتاج هذه الصفحة إلى JavaScript لعرض الدورات.</p></noscript>
+      <noscript><p>لم تظهر الدورات. افتحي الصفحة في متصفح حديث.</p></noscript>
     </div>
   </section>
 </main>
@@ -339,7 +338,7 @@ COURSES = """
 COURSE = """
 <main id="main">
   <div class="container" id="course-root"></div>
-  <noscript><div class="container section"><p>تحتاج هذه الصفحة إلى JavaScript لعرض محتوى الدورة.</p></div></noscript>
+  <noscript><div class="container section"><p>لم يظهر محتوى الدورة. افتحي الصفحة في متصفح حديث.</p></div></noscript>
 </main>
 """
 

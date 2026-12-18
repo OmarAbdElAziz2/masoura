@@ -20,11 +20,11 @@
   var started = false;
   var visible = false;
   var THREE = null;
-  var renderer, scene, camera, lens, blades = [], glass, glow, pointer = { x: 0, y: 0 }, target = { x: 0, y: 0 };
-  var open = 0.35;
+  var renderer, scene, camera, lens, blades = [], glass, glow;
+  var pointer = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+  var open = 0.22;
   var clock = null;
   var raf = 0;
-  var reduced = false;
 
   function dpr() {
     var isPhone = root.innerWidth < 700;
@@ -36,16 +36,15 @@
     c.width = 256; c.height = 128;
     var ctx = c.getContext('2d');
     var grad = ctx.createLinearGradient(0, 0, 0, 128);
-    grad.addColorStop(0, '#fff6ec');
-    grad.addColorStop(0.45, '#e8cdb4');
-    grad.addColorStop(0.55, '#8d5136');
-    grad.addColorStop(1, '#2b1810');
+    grad.addColorStop(0, '#fff8f0');
+    grad.addColorStop(0.42, '#e9cfb6');
+    grad.addColorStop(0.56, '#7d4630');
+    grad.addColorStop(1, '#1d110b');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 256, 128);
-    // a couple of soft highlights so the metal has something to catch
-    [[70, 34, 46], [186, 26, 30], [130, 70, 60]].forEach(function (spot) {
+    [[64, 30, 52], [196, 22, 34], [120, 62, 46], [230, 74, 26]].forEach(function (spot) {
       var g = ctx.createRadialGradient(spot[0], spot[1], 0, spot[0], spot[1], spot[2]);
-      g.addColorStop(0, 'rgba(255,250,242,0.95)');
+      g.addColorStop(0, 'rgba(255,250,242,0.98)');
       g.addColorStop(1, 'rgba(255,250,242,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -58,12 +57,17 @@
     return tex;
   }
 
+  /* One iris blade, drawn in its own pivot space: the pivot sits on the rim,
+     the plate reaches past the centre, and the leading edge is a shallow arc
+     so the opening is a polygon rather than a circle. */
   function bladeShape() {
     var s = new THREE.Shape();
-    s.moveTo(0, -0.10);
-    s.lineTo(1.12, -0.06);
-    s.quadraticCurveTo(1.34, 0.16, 1.18, 0.44);
-    s.quadraticCurveTo(0.72, 0.40, 0.02, 0.26);
+    s.moveTo(0.06, -0.52);
+    s.quadraticCurveTo(0.70, -0.62, 1.30, -0.30);          // trailing edge
+    s.quadraticCurveTo(1.52, -0.12, 1.50, 0.10);            // outer tip
+    s.quadraticCurveTo(1.18, 0.02, 0.92, 0.14);             // leading edge, curved
+    s.quadraticCurveTo(0.52, 0.30, 0.10, 0.34);
+    s.quadraticCurveTo(0.00, 0.00, 0.06, -0.52);
     s.closePath();
     return s;
   }
@@ -71,7 +75,7 @@
   function build() {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-    camera.position.set(0, 0, 6.1);
+    camera.position.set(0, 0, 8.3);
 
     renderer = new THREE.WebGLRenderer({
       canvas: canvas,
@@ -82,69 +86,94 @@
     renderer.setPixelRatio(dpr());
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.08;
 
-    var env = environmentTexture();
-    scene.environment = env;
+    var envTexture = environmentTexture();
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    scene.environment = pmrem.fromEquirectangular(envTexture).texture;
+    envTexture.dispose();
+    pmrem.dispose();
+    scene.add(new THREE.HemisphereLight(0xfff2e4, 0x24120a, 0.9));
 
-    scene.add(new THREE.HemisphereLight(0xfff1e2, 0x2a160d, 0.85));
-    var key = new THREE.DirectionalLight(0xffe6cf, 2.4);
-    key.position.set(3.2, 4.2, 5);
+    var key = new THREE.DirectionalLight(0xffe8d2, 3.4);
+    key.position.set(3.0, 4.0, 4.6);
     scene.add(key);
-    var rim = new THREE.DirectionalLight(0xff8a52, 1.6);
-    rim.position.set(-4, -1.5, 2.5);
+
+    var rim = new THREE.DirectionalLight(0xff9257, 1.9);
+    rim.position.set(-3.6, -1.2, 2.2);
     scene.add(rim);
+
+    var kicker = new THREE.PointLight(0xfff3e2, 14, 12, 2);
+    kicker.position.set(-1.4, 1.6, 3.2);
+    scene.add(kicker);
 
     lens = new THREE.Group();
     scene.add(lens);
 
-    var ceramic = new THREE.MeshStandardMaterial({ color: 0xf4e6d4, roughness: 0.52, metalness: 0.06, envMapIntensity: 0.7 });
-    var terra = new THREE.MeshStandardMaterial({ color: 0xc2552e, roughness: 0.42, metalness: 0.25, envMapIntensity: 0.9 });
-    var darkMetal = new THREE.MeshStandardMaterial({ color: 0x2a1a12, roughness: 0.34, metalness: 0.92, envMapIntensity: 1.1, side: THREE.DoubleSide });
-    var steel = new THREE.MeshStandardMaterial({ color: 0xbfae9c, roughness: 0.28, metalness: 1, envMapIntensity: 1.2 });
+    var ceramic = new THREE.MeshStandardMaterial({ color: 0xf2e3d1, roughness: 0.44, metalness: 0.05, envMapIntensity: 0.8 });
+    var terra = new THREE.MeshStandardMaterial({ color: 0xbe5030, roughness: 0.36, metalness: 0.42, envMapIntensity: 1.0 });
+    var steel = new THREE.MeshStandardMaterial({ color: 0xa89684, roughness: 0.24, metalness: 1, envMapIntensity: 1.35 });
+    var bladeMat = new THREE.MeshStandardMaterial({
+      color: 0x9c7a5e, roughness: 0.18, metalness: 1, envMapIntensity: 1.7
+    });
 
-    var barrel = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.72, 0.62, 72, 1, true), ceramic);
+    /* barrel: thin walls, a chamfer front and back, nothing moulded-plastic thick */
+    var barrel = new THREE.Mesh(new THREE.CylinderGeometry(1.56, 1.60, 0.30, 80, 1, true), ceramic);
     barrel.rotation.x = Math.PI / 2;
-    barrel.position.z = -0.12;
+    barrel.position.z = -0.02;
     lens.add(barrel);
 
-    var frontRing = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.10, 20, 96), terra);
-    frontRing.position.z = 0.19;
-    lens.add(frontRing);
+    var frontLip = new THREE.Mesh(new THREE.TorusGeometry(1.555, 0.055, 18, 96), steel);
+    frontLip.position.z = 0.14;
+    lens.add(frontLip);
 
-    var innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.30, 0.045, 16, 96), steel);
-    innerRing.position.z = 0.14;
-    lens.add(innerRing);
+    var face = new THREE.Mesh(new THREE.RingGeometry(1.40, 1.545, 80), terra);
+    face.position.z = 0.135;
+    lens.add(face);
 
-    var backPlate = new THREE.Mesh(new THREE.CircleGeometry(1.30, 64), new THREE.MeshStandardMaterial({ color: 0x150c07, roughness: 0.7, metalness: 0.4 }));
-    backPlate.position.z = -0.30;
+    var innerWall = new THREE.Mesh(new THREE.CylinderGeometry(1.40, 1.36, 0.22, 80, 1, true), new THREE.MeshStandardMaterial({ color: 0x231711, roughness: 0.55, metalness: 0.6 }));
+    innerWall.rotation.x = Math.PI / 2;
+    innerWall.position.z = 0.02;
+    lens.add(innerWall);
+
+    var backRing = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.045, 14, 80), steel);
+    backRing.position.z = -0.17;
+    lens.add(backRing);
+
+    var backPlate = new THREE.Mesh(new THREE.CircleGeometry(1.42, 64), new THREE.MeshStandardMaterial({ color: 0x120a06, roughness: 0.65, metalness: 0.45 }));
+    backPlate.position.z = -0.20;
     lens.add(backPlate);
 
+    /* the iris: nine overlapping plates, each one above the last */
     var shape = bladeShape();
-    var geo = new THREE.ShapeGeometry(shape, 24);
+    var geometry = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.022, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.005, bevelSegments: 1, curveSegments: 26
+    });
+
     for (var i = 0; i < 9; i += 1) {
       var angle = (i / 9) * Math.PI * 2;
       var pivot = new THREE.Group();
-      pivot.position.set(Math.cos(angle) * 1.24, Math.sin(angle) * 1.24, 0.02 + i * 0.004);
+      pivot.position.set(Math.cos(angle) * 1.18, Math.sin(angle) * 1.18, -0.05 + i * 0.011);
       pivot.rotation.z = angle + Math.PI;
-      var blade = new THREE.Mesh(geo, darkMetal);
+      var blade = new THREE.Mesh(geometry, bladeMat);
       pivot.add(blade);
       lens.add(pivot);
-      blades.push({ pivot: pivot, base: pivot.rotation.z, phase: i * 0.35 });
+      blades.push({ pivot: pivot, base: pivot.rotation.z, phase: i * 0.4 });
     }
 
     glass = new THREE.Mesh(
-      new THREE.CircleGeometry(0.62, 64),
-      new THREE.MeshStandardMaterial({ color: 0x2b1208, roughness: 0.06, metalness: 1, envMapIntensity: 1.6 })
+      new THREE.CircleGeometry(0.30, 48),
+      new THREE.MeshStandardMaterial({ color: 0x1b0d07, roughness: 0.05, metalness: 1, envMapIntensity: 1.8 })
     );
-    glass.position.z = 0.24;
+    glass.position.z = 0.10;
     lens.add(glass);
 
     glow = new THREE.Mesh(
-      new THREE.CircleGeometry(0.20, 32),
-      new THREE.MeshBasicMaterial({ color: 0xffd9b8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending })
+      new THREE.CircleGeometry(0.085, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffe2c4, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending })
     );
-    glow.position.set(-0.22, 0.20, 0.27);
+    glow.position.set(-0.10, 0.09, 0.115);
     lens.add(glow);
 
     clock = new THREE.Clock();
@@ -159,8 +188,7 @@
     renderer.setPixelRatio(dpr());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // keep the lens framed on tall, narrow screens
-    camera.position.z = w / h < 1 ? 7.4 : 6.1;
+    camera.position.z = w / h < 1 ? 9.6 : 8.3;
     camera.updateProjectionMatrix();
   }
 
@@ -175,33 +203,49 @@
     raf = 0;
     if (!renderer) return;
     var t = clock.getElapsedTime();
-    var p = progress();
-    var wanted = 0.18 + p * 0.95;
+    watchFrame(clock.getDelta() * 1000 || 16);
+    var wanted = 0.14 + progress() * 0.86;
 
-    open += (wanted - open) * 0.08;
+    open += (wanted - open) * 0.07;
     pointer.x += (target.x - pointer.x) * 0.06;
     pointer.y += (target.y - pointer.y) * 0.06;
 
-    blades.forEach(function (blade, index) {
-      var swing = 0.62 * (1 - open) + Math.sin(t * 0.5 + blade.phase) * 0.006;
-      blade.pivot.rotation.z = blade.base - swing * 0.72;
+    blades.forEach(function (blade) {
+      // each plate swings around its rim pivot, so the opening grows from the centre out
+      blade.pivot.rotation.z = blade.base + open * 0.92;
     });
 
-    lens.rotation.z = t * 0.06;
-    lens.rotation.x = pointer.y * 0.22;
-    lens.rotation.y = pointer.x * 0.28;
-    lens.position.y = Math.sin(t * 0.6) * 0.045;
+    lens.rotation.z = t * 0.05;
+    lens.rotation.x = pointer.y * 0.18;
+    lens.rotation.y = pointer.x * 0.24;
+    lens.position.y = Math.sin(t * 0.55) * 0.035;
 
-    glass.scale.setScalar(0.72 + open * 0.42);
-    glow.material.opacity = 0.30 + open * 0.35;
-    glow.position.x = -0.22 - open * 0.12;
+    glass.scale.setScalar(0.85 + open * 0.9);
+    glow.material.opacity = 0.22 + open * 0.30;
 
     renderer.render(scene, camera);
     if (visible && !doc.hidden) raf = requestAnimationFrame(frame);
   }
 
-  function start() {
-    raf = requestAnimationFrame(frame);
+  var frameSamples = 0;
+  var frameTotal = 0;
+  var dprDropped = false;
+
+  function start() { raf = requestAnimationFrame(frame); }
+
+  function watchFrame(dt) {
+    if (dprDropped || !renderer) return;
+    frameSamples += 1;
+    frameTotal += dt;
+    if (frameSamples < 90) return;
+    var average = frameTotal / frameSamples;
+    frameSamples = 0;
+    frameTotal = 0;
+    if (average > 21 && renderer.getPixelRatio() > 1) {
+      dprDropped = true;
+      renderer.setPixelRatio(1);
+      resize();
+    }
   }
 
   function boot() {
@@ -214,7 +258,6 @@
       if (visible) start();
       stage.classList.add('has-lens');
     }).catch(function (err) {
-      // poster stays; nothing breaks
       stage.classList.remove('is-loading');
       if (root.console) console.warn('[lens] not started:', err && err.message);
     });
