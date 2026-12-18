@@ -50,7 +50,7 @@ HEADER = """
       <a class="nav__link" href="index.html" data-i18n="home">الرئيسية</a>
       <a class="nav__link" href="courses.html" data-i18n="courses">الدورات</a>
       <a class="nav__link" href="blog.html" data-i18n="blog">المدونة</a>
-      <a class="nav__link" href="about.html" data-i18n="about">من أنا</a>
+      <a class="nav__link" href="about.html" data-i18n="about">عن مصورة</a>
       <a class="nav__link" href="gift.html" data-i18n="gift">الهدية</a>
     </nav>
     <div class="header__actions">
@@ -76,7 +76,7 @@ HEADER = """
   <a class="drawer__link" href="index.html" data-i18n="home">الرئيسية</a>
   <a class="drawer__link" href="courses.html" data-i18n="courses">الدورات</a>
   <a class="drawer__link" href="blog.html" data-i18n="blog">المدونة</a>
-  <a class="drawer__link" href="about.html" data-i18n="about">من أنا</a>
+  <a class="drawer__link" href="about.html" data-i18n="about">عن مصورة</a>
   <a class="drawer__link" href="gift.html" data-i18n="gift">الهدية</a>
   <a class="btn btn--block" href="courses.html" data-i18n="heroCta">اشتركي الآن</a>
 </div>
@@ -99,7 +99,7 @@ FOOTER = """
           <a href="courses.html" data-i18n="courses">الدورات</a>
           <a href="gift.html" data-i18n="gift">الهدية</a>
           <a href="blog.html" data-i18n="blog">المدونة</a>
-          <a href="about.html" data-i18n="about">من أنا</a>
+          <a href="about.html" data-i18n="about">عن مصورة</a>
         </div>
       </div>
       <div>
@@ -152,14 +152,14 @@ HERO_ART = """
                  sizes="(max-width: 1000px) 92vw, 520px" width="1000" height="1250" fetchpriority="high" decoding="async"
                  alt="مصوّرة تحمل كاميرا قديمة وتنظر إلى العدسة" data-alt-en="A photographer holding a vintage camera, looking into the lens">
           </picture>
-          <span class="hero__caption">85mm · f/1.8</span>
+          <span class="hero__caption" data-i18n="heroCaption">بورتريه · ضوء استوديو</span>
         </div>
         <div class="hero__print hero__print--a">
           <picture>
             <source type="image/avif" srcset="assets/img/photos/phone-480.avif 480w">
             <source type="image/webp" srcset="assets/img/photos/phone-480.webp 480w">
             <img src="assets/img/photos/phone-480.jpg" width="480" height="320" loading="lazy" decoding="async"
-                 alt="امرأة تصوّر بهاتفها في الشارع" data-alt-en="A woman photographing with her phone on the street">
+                 alt="امرأة تصوّر بهاتفها بين الأشجار" data-alt-en="A woman photographing with her phone among trees">
           </picture>
         </div>
         <div class="hero__print hero__print--b">
@@ -206,7 +206,7 @@ HOME = """
         <span class="kicker" data-i18n="lensKicker"></span>
         <h2 data-i18n="lensTitle"></h2>
         <p class="lead" data-i18n="lensLead"></p>
-        <p class="lens-stage__credits"><span data-i18n="lensCredits"></span> George Milton · Diana · Egor Komarov · Greta Hoffman · TBD Tuyên · Vincent Rivaud · Alexander Zvir · Kawê Rodrigues</p>
+        <p class="lens-stage__credits"><span data-i18n="lensCredits"></span> George Milton · Diana · Egor Komarov · Greta Hoffman · TBD Tuyên · Vincent Rivaud · Alexander Zvir</p>
       </div>
     </div>
     <div class="lens-stage__view">
@@ -215,7 +215,7 @@ HOME = """
         <img class="lens-stage__poster" data-lens-poster src="assets/img/photos/ring-poster-1200.jpg"
              srcset="assets/img/photos/ring-poster-480.jpg 480w, assets/img/photos/ring-poster-800.jpg 800w, assets/img/photos/ring-poster-1200.jpg 1200w, assets/img/photos/ring-poster-1600.jpg 1600w"
              sizes="100vw" width="1600" height="615" loading="lazy" decoding="async"
-             alt="صفّ من صور دورات مصورة ينحني بعيدًا" data-alt-en="A row of photographs from Masoura courses, curving away">
+             alt="صفّ من ثماني صور ينحني بعيدًا" data-alt-en="A row of eight photographs, curving away">
       </picture>
       <canvas class="lens-stage__canvas" data-lens-canvas aria-hidden="true"></canvas>
     </div>
@@ -460,7 +460,7 @@ ABOUT = """
             <picture>
               <source type="image/avif" srcset="assets/img/photos/about-480.avif 480w, assets/img/photos/about-800.avif 800w, assets/img/photos/about-1200.avif 1200w" sizes="(max-width: 1000px) 92vw, 420px">
               <source type="image/webp" srcset="assets/img/photos/about-480.webp 480w, assets/img/photos/about-800.webp 800w, assets/img/photos/about-1200.webp 1200w" sizes="(max-width: 1000px) 92vw, 420px">
-              <img src="assets/img/photos/about-800.jpg" srcset="assets/img/photos/about-480.jpg 480w, assets/img/photos/about-800.jpg 800w, assets/img/photos/about-1200.jpg 1200w" sizes="(max-width: 1000px) 92vw, 420px" width="1000" height="1250" loading="lazy" decoding="async" alt="بورتريه لامرأة تحمل كاميرا" data-alt-en="A portrait of a woman holding a camera">
+              <img src="assets/img/photos/about-800.jpg" srcset="assets/img/photos/about-480.jpg 480w, assets/img/photos/about-800.jpg 800w, assets/img/photos/about-1200.jpg 1200w" sizes="(max-width: 1000px) 92vw, 420px" width="1000" height="1250" loading="lazy" decoding="async" alt="صور مطبوعة على طاولة خشبية وكاميرا في المقدمة" data-alt-en="Printed photographs spread on a wooden table with a camera in front">
             </picture>
           </div>
         </div>
@@ -469,12 +469,7 @@ ABOUT = """
   </section>
   <section class="section" style="padding-top:0">
     <div class="container">
-      <div class="stats-band">
-        <div class="stat"><div class="stat__value">+1200</div><div class="stat__label" data-i18n="statsTitle"></div></div>
-        <div class="stat"><div class="stat__value">6</div><div class="stat__label" data-i18n="courses"></div></div>
-        <div class="stat"><div class="stat__value">38</div><div class="stat__label" data-i18n="hours"></div></div>
-        <div class="stat"><div class="stat__value">4.9</div><div class="stat__label" data-i18n="testimonialsTitle"></div></div>
-      </div>
+      <div class="stats-band" id="about-stats"></div>
     </div>
   </section>
   <section class="section" style="padding-top:0" id="faq">
@@ -491,8 +486,8 @@ ABOUT = """
       <p data-i18n="privacyBody"></p>
       <h2 id="credits" style="margin-top:32px">الصور / Photography</h2>
       <p style="font-size:0.9rem;color:var(--ink-soft)">كل الصور من Pexels، مرخّصة للاستخدام التجاري المجاني. التصوير:
-        George Milton، Diana، Egor Komarov، Greta Hoffman، TBD Tuyên، Vincent Rivaud، Alexander Zvir، Kawê Rodrigues.
-        القائمة الكاملة بالمصادر في <a href="https://github.com/OmarAbdElAziz2/masoura/blob/gh-pages/IMAGE-CREDITS.md" style="color:var(--terra);text-decoration:underline">ملف الحقوق</a>.</p>
+        George Milton، Diana، Egor Komarov، Greta Hoffman، TBD Tuyên، Vincent Rivaud، Alexander Zvir.
+        القائمة الكاملة بالمصادر في <a href="https://github.com/OmarAbdElAziz2/masoura/blob/gh-pages/IMAGE-CREDITS.md" style="color:var(--terra);text-decoration:underline;display:inline-block;padding-block:3px">ملف الحقوق</a>.</p>
       <p style="margin-top:26px"><a class="btn" href="courses.html" data-i18n="heroCta"></a></p>
     </div>
   </section>
@@ -527,9 +522,9 @@ PAGES = [
     ("blog.html", "blog", "المدونة", "المدونة · مصورة",
      "مقالات قصيرة في التصوير: أول كاميرا، الضوء الطبيعي، وخطة ثلاثين يومًا.",
      "المدونة · مصورة", BLOG),
-    ("about.html", "about", "من أنا", "من أنا · مصورة",
-     "نور عبد الرحمن، مؤسِّسة مصورة ومدرّبة تصوير. قصّة المنصة وطريقة التدريس.",
-     "من أنا · مصورة", ABOUT),
+    ("about.html", "about", "عن مصورة", "عن المنصة · مصورة",
+     "لماذا توجد مصورة، وكيف تُبنى الدورات: درس قصير، تمرين تصوّره بنفسك، ورأي مكتوب في صورتك.",
+     "عن المنصة · مصورة", ABOUT),
     ("404.html", "notfound", "", "الصفحة غير موجودة · مصورة",
      "الصفحة غير موجودة.", "الصفحة غير موجودة · مصورة", NOTFOUND),
 ]

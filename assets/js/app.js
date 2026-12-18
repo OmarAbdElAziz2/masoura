@@ -200,16 +200,22 @@
       '</article>';
   }
 
-  function testimonialCard(item, index) {
+  function lessonCount(course) {
+    var n = 0;
+    (course.modules || []).forEach(function (module) { n += (module.lessons || []).length; });
+    return n;
+  }
+
+  function changeCard(item, index) {
     var course = courseIndex[item.course];
     return '' +
       '<figure class="quote-card reveal" style="--d:' + (index * 80) + 'ms">' +
-        '<div class="quote-card__stars" aria-label="' + item.rating + '/5">' + '★★★★★'.slice(0, item.rating) + '</div>' +
-        '<blockquote>' + esc(pick(item.quote)) + '</blockquote>' +
+        '<blockquote>' + esc(pick(item.line)) + '</blockquote>' +
         '<figcaption class="quote-card__person">' +
-          '<span class="avatar" aria-hidden="true">' + esc(pick(item.name).trim().charAt(0)) + '</span>' +
-          '<span><span class="quote-card__name">' + esc(pick(item.name)) + '</span>' +
-          '<span class="quote-card__meta">' + (course ? esc(pick(course.title)) : '') + ' · ' + esc(pick(item.city)) + '</span></span>' +
+          '<span>' +
+            '<span class="quote-card__name">' + (course ? esc(pick(course.title)) : '') + '</span>' +
+            '<span class="quote-card__meta">' + (course ? esc(pick(course.level)) + ' · ' + lessonCount(course) + ' ' + t('lessons') : '') + '</span>' +
+          '</span>' +
         '</figcaption>' +
       '</figure>';
   }
@@ -222,10 +228,28 @@
       '</div>';
   }
 
+  function statsData() {
+    var lessons = 0, minutes = 0;
+    D.courses.forEach(function (course) {
+      (course.modules || []).forEach(function (module) {
+        (module.lessons || []).forEach(function (lesson) {
+          lessons += 1;
+          minutes += lesson.mins || 0;
+        });
+      });
+    });
+    return [
+      { value: String(D.courses.length), label: 'statCourses' },
+      { value: String(lessons), label: 'statLessons' },
+      { value: String(Math.round(minutes / 60)), label: 'statHours' },
+      { value: '7', label: 'statRefund' }
+    ];
+  }
+
   function statItem(stat, index) {
     return '<div class="stat reveal" style="--d:' + (index * 70) + 'ms">' +
       '<div class="stat__value">' + esc(stat.value) + '</div>' +
-      '<div class="stat__label">' + esc(pick(stat.label)) + '</div></div>';
+      '<div class="stat__label">' + esc(t(stat.label)) + '</div></div>';
   }
 
   function faqHtml() {
@@ -249,8 +273,15 @@
   function renderHome() {
     mount('#home-courses', D.courses.filter(function (c) { return c.featured; }).map(courseCard).join(''));
     mount('#home-steps', D.steps.map(stepItem).join(''));
-    mount('#home-stats', D.stats.map(statItem).join(''));
-    mount('#home-quotes', D.testimonials.slice(0, 3).map(testimonialCard).join(''));
+    mount('#home-stats', statsData().map(statItem).join(''));
+    mount('#home-quotes', D.changes.slice(0, 3).map(changeCard).join(''));
+  }
+
+  function courseChangeHtml(course) {
+    var change = D.changes.filter(function (item) { return item.course === course.slug; })[0];
+    if (!change) return '';
+    return '<h2 style="margin-top:44px">' + t('changeTitleCourse') + '</h2>' +
+      '<div class="quotes" style="max-width:560px">' + changeCard(change, 0) + '</div>';
   }
 
   function renderCourses() {
@@ -352,9 +383,7 @@
           }).join('') + '</ul>' +
           '<h2 style="margin-top:40px">' + t('faqTitle') + '</h2>' +
           '<div class="accordion">' + faqHtml() + '</div>' +
-          '<h2 style="margin-top:44px">' + t('testimonialsTitle') + '</h2>' +
-          '<div class="quotes">' + D.testimonials.filter(function (item) { return item.course === course.slug; })
-            .concat(D.testimonials).slice(0, 2).map(testimonialCard).join('') + '</div>' +
+          courseChangeHtml(course) +
         '</div>' +
         '<aside>' +
           '<div class="enrol-card">' +
@@ -583,9 +612,8 @@
     if (!node) return;
     node.innerHTML = D.about.paragraphs[lang].map(function (paragraph) {
       return '<p>' + esc(paragraph) + '</p>';
-    }).join('') +
-      '<p class="about-sign" style="margin-top:24px;font-weight:800;font-size:1.2rem">' + esc(pick(D.about.signature)) +
-      '<span style="display:block;font-weight:400;font-size:0.86rem;color:var(--ink-soft)">' + esc(pick(D.about.role)) + '</span></p>';
+    }).join('');
+    mount('#about-stats', statsData().map(statItem).join(''));
   }
 
   function renderPage() {

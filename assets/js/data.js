@@ -22,7 +22,7 @@
         home: 'الرئيسية',
         courses: 'الدورات',
         blog: 'المدونة',
-        about: 'من أنا',
+        about: 'عن مصورة',
         gift: 'الهدية',
         signup: 'تسجيل',
         login: 'دخول',
@@ -30,25 +30,31 @@
         langLabel: 'تغيير اللغة',
         menu: 'القائمة',
         close: 'إغلاق',
-        lensKicker: 'من داخل الدورات',
+        lensKicker: 'ما نعلّمه',
         lensTitle: 'صفّ من الصور ينحني بعيدًا عنك',
-        lensLead: 'صور من دورات مصورة نفسها، واقفة في صفّ ينحني مع تمريرك. كل صورة من درس حقيقي.',
-        lensCredits: 'الصور من دورات مصورة — تصوير:',
+        lensLead: 'ثماني لقطات لِما تعلّمه الدورات: الضوء، المنتج، الطعام، البورتريه، الاستوديو. الصفّ يتقدّم وينحني مع تمريرك.',
+        lensCredits: 'تصوير:',
         kickerCourses: 'الدورات',
         kickerHow: 'الطريقة',
-        kickerQuotes: 'آراء المتدربات',
+        kickerQuotes: 'بعد الدورة',
         kickerGift: 'هدية',
         kickerBlog: 'المدونة',
-        kickerAbout: 'من أنا',
+        kickerAbout: 'عن مصورة',
         kickerStats: 'بالأرقام',
+        statCourses: 'دورات مسجّلة',
+        statLessons: 'درسًا مسجّلًا',
+        statHours: 'ساعة تدريب',
+        statRefund: 'أيام للاسترجاع',
+        changeTitleCourse: 'ماذا يتغيّر في هذه الدورة',
         filterAll: 'عرض الكل',
         seatsNote: 'الدفع بعد تأكيد المقعد',
         heroKicker: 'دورات تصوير بالعربية',
         heroTitle: 'لأنك مبدعة.',
-        heroLead: 'أساعدك على أن تحوّلي شغفك بالتصوير إلى صور احترافية، وصورك إلى مصدر دخل إضافي أو أساسي.',
+        heroLead: 'تعلّمين التصوير بالتمرين، وتخرجين من كل دورة بمشروع حقيقي في يدك، ومراجعة لصورك.',
         heroCta: 'اشتركي الآن',
         heroCtaAlt: 'الدورات',
         heroNote: 'دروس مسجّلة · وصول مدى الحياة · مراجعة أعمالك',
+        heroCaption: 'بورتريه · ضوء استوديو',
         quote: 'حوّلي شغفك بالتصوير إلى عمل احترافي، ومصدر دخل إضافي أو أساسي.',
         quoteBy: 'مصورة',
         coursesTitle: 'اكتشفي الدورات التي تناسبك',
@@ -79,10 +85,10 @@
         step2Body: 'فودافون كاش أو تحويل بنكي أو بطاقة. تصلك رسالة تأكيد ووصول فوري.',
         step3: 'التعلّم',
         step3Body: 'دروس مسجّلة تشاهدينها وقت ما تحبين، وترسلين أعمالك للمراجعة.',
-        statsTitle: 'أكثر من ١٢٠٠ متدربة اشتركت في مصورة',
-        statsLead: 'من القاهرة والإسكندرية والمنصورة والخليج، يعملن الآن بصور أفضل وعملاء أكثر.',
-        testimonialsTitle: 'ماذا تقول المتدربات المبدعات؟',
-        testimonialsLead: 'رضا المتدربات من دوراتنا هو ما يثبت أن كل ما نُقدّمه يستحق.',
+        statsTitle: 'المنصة كما هي اليوم',
+        statsLead: 'ست دورات مسجّلة، ودروسها تُفتح كلها بعد الاشتراك، ومعها مراجعة لكل مشروع.',
+        testimonialsTitle: 'ماذا يتغيّر بعد الدورة الأولى؟',
+        testimonialsLead: 'تغييرات ملموسة في طريقة تصويرك، كل واحد منها نتيجة درس في الدورة.',
         giftTitle: 'هدية تُفتح مرة واحدة وتُتذكر كثيرًا',
         giftLead: 'اهدِ من تحبين دورة كاملة، مع رسالة منك وكود يُستخدم مرة واحدة في التاريخ الذي تختارينه.',
         giftCta: 'اهدِ دورة',
@@ -100,7 +106,7 @@
         faq: 'الأسئلة الشائعة',
         terms: 'الشروط',
         privacy: 'الخصوصية',
-        credit: 'تصميم وتنفيذ: عمر عبد العزيز',
+        credit: 'تصميم وتطوير: عمر',
         rights: 'جميع الحقوق محفوظة',
         backToCourses: 'كل الدورات',
         curriculum: 'محتوى الدورة',
@@ -155,8 +161,8 @@
         blogLead: 'مقالات قصيرة في التصوير، بلا حشو.',
         readMore: 'اقرئي المقال',
         minRead: 'دقائق قراءة',
-        aboutTitle: 'من أنا',
-        aboutLead: 'نور عبد الرحمن، مصورة ومدرّبة. أعلّم التصوير كما تعلّمته: بالتجربة والمراجعة.',
+        aboutTitle: 'لماذا توجد مصورة',
+        aboutLead: 'مصورة منصة عربية لتعليم التصوير، بُنيت على فكرة واحدة: التمرين والمراجعة قبل النظرية.',
         notFound: 'الصفحة غير موجودة',
         notFoundLead: 'الرابط الذي فتحتِه غير صحيح أو أن الصفحة نُقلت.',
         goHome: 'العودة للرئيسية',
@@ -178,25 +184,31 @@
         langLabel: 'Switch language',
         menu: 'Menu',
         close: 'Close',
-        lensKicker: 'From inside the courses',
+        lensKicker: 'What we teach',
         lensTitle: 'A row of prints, curving away from you',
-        lensLead: 'Photographs from Masoura courses themselves, standing in a row that bends as you scroll. Every frame is from a real lesson.',
-        lensCredits: 'Photographs from the Masoura courses — shot by:',
+        lensLead: 'Eight frames of what the courses teach: light, product, food, portrait, studio. The row moves and bends as you scroll.',
+        lensCredits: 'Photographs:',
         kickerCourses: 'Courses',
         kickerHow: 'The method',
-        kickerQuotes: 'Student voices',
+        kickerQuotes: 'After the course',
         kickerGift: 'Gift',
         kickerBlog: 'Journal',
-        kickerAbout: 'About',
+        kickerAbout: 'The school',
         kickerStats: 'By the numbers',
+        statCourses: 'recorded courses',
+        statLessons: 'recorded lessons',
+        statHours: 'hours of teaching',
+        statRefund: 'days to change your mind',
+        changeTitleCourse: 'What this course changes',
         filterAll: 'All',
         seatsNote: 'Payment after your seat is confirmed',
         heroKicker: 'Photography courses, in Arabic',
         heroTitle: 'Because you create.',
-        heroLead: 'I help you turn a love of photography into photographs that work, and those photographs into income of your own.',
+        heroLead: 'You learn by shooting, and leave every course with a real project in hand and your pictures reviewed.',
         heroCta: 'Enrol now',
         heroCtaAlt: 'See courses',
         heroNote: 'Recorded lessons · lifetime access · your work reviewed',
+        heroCaption: 'Portrait · studio light',
         quote: 'Turn what you love about photography into real work, and into income of your own.',
         quoteBy: 'Masoura',
         coursesTitle: 'Find the course that fits you',
@@ -227,10 +239,10 @@
         step2Body: 'Vodafone Cash, bank transfer or card. You get a confirmation and instant access.',
         step3: 'Learn',
         step3Body: 'Watch whenever you like, and send your work in for review.',
-        statsTitle: 'More than 1,200 students have taken a Masoura course',
-        statsLead: 'From Cairo, Alexandria, Mansoura and the Gulf. They are making better photographs, and working with more clients.',
-        testimonialsTitle: 'What our students say',
-        testimonialsLead: 'Their work is the only proof that matters.',
+        statsTitle: 'The school as it stands today',
+        statsLead: 'Six recorded courses, every lesson open once you enrol, and a review of every project.',
+        testimonialsTitle: 'What changes after the first course',
+        testimonialsLead: 'Concrete changes in how you shoot, each one the result of a lesson in the course.',
         giftTitle: 'A gift opened once, remembered for years',
         giftLead: 'Give someone a whole course, with a message from you and a code that works once, on the date you choose.',
         giftCta: 'Gift a course',
@@ -248,7 +260,7 @@
         faq: 'FAQ',
         terms: 'Terms',
         privacy: 'Privacy',
-        credit: 'Design and build: Omar Abdelaziz',
+        credit: 'Designed and built by Omar',
         rights: 'All rights reserved',
         backToCourses: 'All courses',
         curriculum: 'Curriculum',
@@ -303,8 +315,8 @@
         blogLead: 'Short pieces on photography. No padding.',
         readMore: 'Read it',
         minRead: 'min read',
-        aboutTitle: 'About',
-        aboutLead: 'Nour Abdelrahman, photographer and teacher. I teach photography the way I learned it: by doing it, then looking again.',
+        aboutTitle: 'Why Masoura exists',
+        aboutLead: 'Masoura is an Arabic school for photography, built on one idea: practice and review before theory.',
         notFound: 'Page not found',
         notFoundLead: 'That link is wrong, or the page has moved.',
         goHome: 'Back home',
@@ -321,8 +333,8 @@
         role: { ar: 'مصورة بورتريه ومدرّبة', en: 'Portrait photographer and teacher' },
         initials: 'ن ع',
         bio: {
-          ar: 'مصورة بورتريه من القاهرة، تسع سنوات في التصوير التجاري، ودرّبت أكثر من ٦٠٠ متدربة على الإضاءة والتوجيه.',
-          en: 'A portrait photographer in Cairo with nine years of commercial work, who has taught more than 600 students lighting and direction.'
+          ar: 'مصورة بورتريه في القاهرة، تعلّم الإضاءة والتوجيه بالتمرين والمراجعة.',
+          en: 'A portrait photographer in Cairo who teaches lighting and direction by practice and review.'
         }
       },
       salma: {
@@ -348,8 +360,8 @@
         role: { ar: 'مصورة استوديو', en: 'Studio photographer' },
         initials: 'ه م',
         bio: {
-          ar: 'اثنا عشر عامًا في استوديو القاهرة، بين إضاءة المنتجات والبورتريه التجاري.',
-          en: 'Twelve years in a Cairo studio, between product lighting and commercial portraiture.'
+          ar: 'تعمل في استوديو بالقاهرة، بين إضاءة المنتجات والبورتريه التجاري.',
+          en: 'Works in a Cairo studio, between product lighting and commercial portraiture.'
         }
       }
     },
@@ -365,10 +377,10 @@
         level: { ar: 'مبتدئة', en: 'Beginner' },
         instructor: 'nour',
         price: 1200,
-        oldPrice: 1500,
+        oldPrice: 0,
         photo: 'basics',
         alt: { ar: 'مصوّرة تحمل كاميرا بين يديها في ضوء النهار', en: 'A woman holding a camera in daylight' },
-        tag: { ar: 'الأكثر اشتراكًا', en: 'Most popular' },
+        tag: { ar: 'الأساس لكل دورة', en: 'The base for every course' },
         featured: true,
         outcomes: {
           ar: ['تتحكمين في الفتحة وسرعة الغالق والحساسية بثقة', 'تختارين العدسة المناسبة لكل نوع تصوير', 'تبنين الصورة على قرار واضح لا على الحظ', 'تعالجين صورك الأساسية في Lightroom'],
@@ -415,9 +427,9 @@
         level: { ar: 'متوسطة', en: 'Intermediate' },
         instructor: 'salma',
         price: 1800,
-        oldPrice: 2200,
+        oldPrice: 0,
         photo: 'products',
-        alt: { ar: 'زجاجات مستحضرات تجميل داكنة على خلفية فاتحة', en: 'Dark glass cosmetic bottles on a pale backdrop' },
+        alt: { ar: 'زجاجات مستحضرات تجميل داكنة على سطح رخامي فاتح', en: 'Dark cosmetic bottles on a pale marble surface' },
         tag: { ar: 'لأصحاب المتاجر', en: 'For shop owners' },
         featured: true,
         outcomes: {
@@ -464,7 +476,7 @@
         price: 750,
         oldPrice: 0,
         photo: 'phone',
-        alt: { ar: 'امرأة تصوّر بهاتفها في الشارع', en: 'A woman photographing with her phone on the street' },
+        alt: { ar: 'امرأة تصوّر بهاتفها بين الأشجار', en: 'A woman photographing with her phone among trees' },
         tag: { ar: 'ابدئي من هنا', en: 'Start here' },
         featured: true,
         outcomes: {
@@ -511,7 +523,7 @@
         oldPrice: 0,
         photo: 'portrait',
         alt: { ar: 'بورتريه لامرأة بضوء النافذة الناعم', en: 'A portrait of a woman in soft window light' },
-        tag: { ar: 'الأكثر طلبًا', en: 'Most requested' },
+        tag: { ar: 'بورتريه طبيعي', en: 'Natural portraits' },
         featured: false,
         outcomes: {
           ar: ['إضاءة وجه بأربعة أنماط مختلفة', 'توجيه الجالسة بثقة وبلا إحراج', 'اختيار العدسة والبعد الذي يناسب الوجه', 'معالجة البشرة دون أن تفقد طبيعتها'],
@@ -554,7 +566,7 @@
         level: { ar: 'متوسطة', en: 'Intermediate' },
         instructor: 'salma',
         price: 1600,
-        oldPrice: 1900,
+        oldPrice: 0,
         photo: 'food',
         alt: { ar: 'مائدة فطور مصوّرة من أعلى بأطباق وأكواب', en: 'A brunch table photographed from above' },
         tag: { ar: 'للمطاعم والحلويات', en: 'For cafés and bakers' },
@@ -644,52 +656,33 @@
       { key: 'step3', body: 'step3Body', art: 'step-3' }
     ],
 
-    stats: [
-      { value: '+1200', label: { ar: 'متدربة اشتركت في مصورة', en: 'students have enrolled' } },
-      { value: '6', label: { ar: 'دورات مسجّلة', en: 'recorded courses' } },
-      { value: '4.9', label: { ar: 'متوسط التقييم من ٥', en: 'average rating out of 5' } },
-      { value: '38', label: { ar: 'ساعة تدريب', en: 'hours of teaching' } }
-    ],
-
-    testimonials: [
+    changes: [
       {
-        name: { ar: 'كوثر محمد', en: 'Kawthar Mohamed' },
         course: 'basics',
-        city: { ar: 'القاهرة', en: 'Cairo' },
-        rating: 5,
-        quote: {
-          ar: 'كنت أصوّر بالموبايل وأحس إن الصور ناقصة حاجة. بعد أول وحدة بقيت أعرف أتحكم في الإضاءة، ودلوقتي بصور منتجات لمتجر صاحبتي.',
-          en: 'I was shooting on my phone and knew something was missing. After the first module I could control the light, and now I shoot products for a friend’s shop.'
+        line: {
+          ar: 'من أول وحدة تعرفين لماذا نجحت صورتك، ولماذا لم تنجح التي قبلها.',
+          en: 'By the end of the first module you know why a picture worked, and why the one before it did not.'
         }
       },
       {
-        name: { ar: 'رنا سامي', en: 'Rana Sami' },
         course: 'products',
-        city: { ar: 'الإسكندرية', en: 'Alexandria' },
-        rating: 5,
-        quote: {
-          ar: 'الجزء اللي عن الزجاج والسطوح اللامعة وفّر عليّ جلسات كتير. بقيت أخلّص طلب المتجر في ساعة بدل يوم كامل.',
-          en: 'The part on glass and glossy surfaces saved me whole sessions. A shop order now takes me an hour instead of a day.'
+        line: {
+          ar: 'الزجاج والسطوح اللامعة تكفّ عن أن تكون مشكلة، وتصير قرارًا تتخذينه.',
+          en: 'Glass and glossy surfaces stop being a problem and become a decision you make.'
         }
       },
       {
-        name: { ar: 'مي عبد الله', en: 'Mai Abdallah' },
         course: 'phone',
-        city: { ar: 'المنصورة', en: 'Mansoura' },
-        rating: 5,
-        quote: {
-          ar: 'أول مرة أفهم إن المشكلة في الضوء مش في الكاميرا. صوّرت أسبوع كامل بالهاتف وحسّيت بالفرق في كل صورة.',
-          en: 'The first time I understood that the problem was the light, not the camera. I shot a whole week on the phone and felt it in every frame.'
+        line: {
+          ar: 'تعرفين أن المشكلة في الضوء غالبًا لا في الهاتف، وتصوّرين أسبوعًا كاملًا لتتأكدي.',
+          en: 'You learn the problem is usually the light and not the phone, and you shoot a whole week to prove it.'
         }
       },
       {
-        name: { ar: 'هدى شريف', en: 'Hoda Sherif' },
         course: 'portrait',
-        city: { ar: 'الجيزة', en: 'Giza' },
-        rating: 5,
-        quote: {
-          ar: 'التوجيه كان أهم من الإضاءة. اتعلمت أتكلم مع اللي بصوّرها من غير ما أحرجها، والصور بقت أهدى بكتير.',
-          en: 'Directing mattered more than lighting. I learned to talk to the person I am photographing without making her uncomfortable, and the pictures got much calmer.'
+        line: {
+          ar: 'تتعلّمين التوجيه: كيف تتكلمين مع من تصوّرينها من غير أن تُحرجها.',
+          en: 'You learn direction: how to talk to the person you are photographing without making her uncomfortable.'
         }
       }
     ],
@@ -802,23 +795,21 @@
     ],
 
     about: {
-      title: { ar: 'أعلّم التصوير كما تعلّمته', en: 'I teach photography the way I learned it' },
+      title: { ar: 'لماذا توجد مصورة', en: 'Why Masoura exists' },
       paragraphs: {
         ar: [
-          'بدأت بكاميرا مستعملة اشتريتها بمال صيف كامل، وصوّرت بها كل شيء في البيت حتى ملّ مني الجميع. لم أكن موهوبة، كنت مصمّمة.',
-          'بعد تسع سنوات من التصوير التجاري، صرت أرى أن الفرق بين صورة وأخرى ليس الكاميرا، بل القرارات: أين يقف الضوء، ما الذي يخرج من الإطار، ومتى تسكتين وتنظرين قبل أن تضغطي.',
-          'أسّست مصورة لأن الدورات العربية في التصوير إما تقنية جدًا أو عامة جدًا. أردت مسارًا واضحًا: مشروع في نهاية كل دورة، ومراجعة حقيقية لعملك، ومجتمع من النساء يبدأن معًا.',
-          'أكثر من ١٢٠٠ متدربة اشتركت حتى الآن، وأكثرهن بدأن بهاتف. هذا ليس عيبًا، بل نقطة البداية الصحيحة.'
+          'دورات التصوير بالعربية إما تقنية جدًا أو عامة جدًا. مصورة بُنيت على مسار واضح: درس قصير، تمرين تصوّرينه بنفسك، ثم رأي مكتوب في صورتك.',
+          'كل دورة تنتهي بمشروع: خمس صور بفكرة واحدة، أو سلسلة منتجات كاملة، أو جلسة بورتريه. ترسلينه، ويصلك رأي فيه: ما نجح، وما يحتاج إعادة.',
+          'لا نطلب كاميرا احترافية. دورة الهاتف تكفي للبداية، وباقي الدورات تعمل بكاميرا بسيطة أو مستعارة. المهم أن تكون الكاميرا في يدك.',
+          'الأسعار بالجنيه المصري، والدفع بعد تأكيد المقعد، والاسترجاع متاح خلال سبعة أيام إن لم تشاهدي أكثر من درس واحد.'
         ],
         en: [
-          'I started with a used camera bought with a whole summer of savings, and photographed everything in the house until everyone was tired of me. I was not talented. I was determined.',
-          'Nine years of commercial work later, I think the difference between one photograph and another is not the camera. It is the decisions: where the light stands, what leaves the frame, and when to be quiet and look before pressing.',
-          'I built Masoura because Arabic photography courses are either too technical or too general. I wanted a clear path: a project at the end of every course, real review of your work, and a group of women starting together.',
-          'More than 1,200 students have enrolled so far, and most of them started on a phone. That is not a weakness. It is the right place to start.'
+          'Arabic photography courses are usually either too technical or too general. Masoura is built on a clear path: a short lesson, an exercise you shoot yourself, then a written opinion on your photograph.',
+          'Every course ends with a project: five photographs on one idea, a full product series, or a portrait session. You send it in and get a written response: what worked, and what needs another go.',
+          'We do not ask for a professional camera. The phone course is enough to start, and the others work with a simple or borrowed camera. What matters is having one in your hand.',
+          'Prices are in Egyptian pounds, payment is due after your seat is confirmed, and refunds are available within seven days if you have watched no more than one lesson.'
         ]
-      },
-      signature: { ar: 'نور عبد الرحمن', en: 'Nour Abdelrahman' },
-      role: { ar: 'المؤسِّسة والمدرّبة', en: 'Founder and instructor' }
+      }
     }
   };
 
