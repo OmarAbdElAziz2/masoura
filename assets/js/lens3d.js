@@ -22,7 +22,7 @@
   var THREE = null;
   var renderer, scene, camera, lens, blades = [], glass, glow;
   var pointer = { x: 0, y: 0 }, target = { x: 0, y: 0 };
-  var open = 0.22;
+  var open = 0.05;
   var clock = null;
   var raf = 0;
 
@@ -169,11 +169,27 @@
     glass.position.z = 0.10;
     lens.add(glass);
 
+    var sheenCanvas = doc.createElement('canvas');
+    sheenCanvas.width = 128; sheenCanvas.height = 64;
+    var sctx = sheenCanvas.getContext('2d');
+    var sg = sctx.createRadialGradient(64, 32, 2, 64, 32, 62);
+    sg.addColorStop(0, 'rgba(255,244,232,0.85)');
+    sg.addColorStop(0.45, 'rgba(255,226,200,0.30)');
+    sg.addColorStop(1, 'rgba(255,226,200,0)');
+    sctx.fillStyle = sg;
+    sctx.fillRect(0, 0, 128, 64);
+    var sheenTexture = new THREE.CanvasTexture(sheenCanvas);
+    sheenTexture.colorSpace = THREE.SRGBColorSpace;
+
     glow = new THREE.Mesh(
-      new THREE.CircleGeometry(0.085, 24),
-      new THREE.MeshBasicMaterial({ color: 0xffe2c4, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending })
+      new THREE.PlaneGeometry(0.66, 0.26),
+      new THREE.MeshBasicMaterial({
+        map: sheenTexture, transparent: true, opacity: 0.30,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      })
     );
-    glow.position.set(-0.10, 0.09, 0.115);
+    glow.position.set(-0.04, 0.03, 0.125);
+    glow.rotation.z = -0.38;
     lens.add(glow);
 
     clock = new THREE.Clock();
@@ -204,7 +220,8 @@
     if (!renderer) return;
     var t = clock.getElapsedTime();
     watchFrame(clock.getDelta() * 1000 || 16);
-    var wanted = 0.14 + progress() * 0.86;
+    // rest at roughly f/8: blades heavily overlapped, a small polygon of light
+    var wanted = 0.05 + progress() * 0.58;
 
     open += (wanted - open) * 0.07;
     pointer.x += (target.x - pointer.x) * 0.06;
@@ -212,7 +229,7 @@
 
     blades.forEach(function (blade) {
       // each plate swings around its rim pivot, so the opening grows from the centre out
-      blade.pivot.rotation.z = blade.base + open * 0.92;
+      blade.pivot.rotation.z = blade.base + open * 0.86;
     });
 
     lens.rotation.z = t * 0.05;
@@ -221,7 +238,7 @@
     lens.position.y = Math.sin(t * 0.55) * 0.035;
 
     glass.scale.setScalar(0.85 + open * 0.9);
-    glow.material.opacity = 0.22 + open * 0.30;
+    glow.material.opacity = 0.16 + open * 0.26;
 
     renderer.render(scene, camera);
     if (visible && !doc.hidden) raf = requestAnimationFrame(frame);
